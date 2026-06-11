@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * FONT NOTE
+ * ---------
+ * The brand display font is "Perandory Condensed", which is not on Google Fonts.
+ * Until the real font files are provided, we fall back to "Barlow Condensed"
+ * (loaded via next/font in app/layout.tsx).
+ *
+ * To self-host the real font, drop the files in /public/fonts/ and uncomment:
+ *
+ * @font-face {
+ *   font-family: "Perandory Condensed";
+ *   src: url("/fonts/PerandoryCondensed.woff2") format("woff2");
+ *   font-weight: 400 700;
+ *   font-display: swap;
+ * }
+ *
+ * Then set `--font-display` to "Perandory Condensed" (replace the next/font
+ * variable in layout.tsx, or override here on :root).
+ */
+
+:root {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px; /* offset for the sticky navbar on anchor jumps */
+}
+
+body {
+  background-color: #faf5eb;
+  color: #1c1008;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle grain/noise texture overlay for depth on the cream base. */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Shared section-label style: uppercase, wide tracking, orange. */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: #e8621a;
+}
+
+.section-label::before {
+  content: "";
+  display: inline-block;
+  width: 2.5rem;
+  height: 3px;
+  background-color: #e8621a;
+}
+
+/* Thick orange rule used between/within sections. */
+.rule-orange {
+  height: 4px;
+  width: 64px;
+  background-color: #e8621a;
+}
+
+::selection {
+  background-color: #e8621a;
+  color: #fffff8;
+}
